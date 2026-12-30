@@ -9,8 +9,7 @@ version = 1.0
 requirements = python3==3.10.12,hostpython3==3.10.12,pygame
 orientation = portrait
 fullscreen = 1
-android.api = 34
-android.release_artifact = apk
+android.api = 33
 android.minapi = 21
 android.ndk = 25b
 android.archs = arm64-v8a, armeabi-v7a
