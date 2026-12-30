@@ -22,8 +22,16 @@ jobs:
           pip install buildozer==1.5.0 cython==0.29.36 setuptools
       - name: Add 40 MB filler (size only)
         run: head -c 41943040 /dev/urandom > padding.bin
-      - name: Build
-        run: buildozer -v android debug
+      - name: Build signed release
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          P4A_RELEASE_KEYSTORE: ${{ github.workspace }}/../release.keystore
+          P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
+          P4A_RELEASE_KEYALIAS_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
+          P4A_RELEASE_KEYALIAS: nebula
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$P4A_RELEASE_KEYSTORE"
+          buildozer -v android release
       - uses: actions/upload-artifact@v4
         with:
           name: NebulaRunner-APK
